@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="336" viewBox="0 0 600 336">
+  <title>เส้นสนามไฟฟ้าจากประจุบวกไปยังประจุลบขนาดเท่ากัน</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0h24" fill="none" stroke="#caebe2" stroke-width="1.5"/>
+    </pattern>
+    <path id="arrow" d="M-9-7 10 0-9 7-5 0Z" fill="#007566"/>
+    <!-- Curves approximate contours of cos(theta+) - cos(theta-).
+         Reflection across the perpendicular bisector reverses the arrows. -->
+    <path id="curves" fill="none" stroke="#179685" stroke-width="3" d="
+      M168 168C216 132 256 104 300 104
+      M168 168C210 112 249 69 300 69
+      M168 168C201 92 240 33 300 33
+      M168 168C187 77 220 -8 300 -8
+      M168 168C168 108 177 33 210 -14
+      M168 168C156 110 145 44 161 -12
+      M168 168C140 104 122 52 118 -12
+      M168 168C119 103 89 53 65 -12
+      M168 168C111 125 50 77 -14 0"/>
+    <g id="outer">
+      <use href="#arrow" transform="translate(208 49) rotate(-56)"/>
+      <use href="#arrow" transform="translate(174 74) rotate(-80)"/>
+      <use href="#arrow" transform="translate(155 78) rotate(-93)"/>
+      <use href="#arrow" transform="translate(135 85) rotate(-109)"/>
+      <use href="#arrow" transform="translate(111 84) rotate(-121)"/>
+      <use href="#arrow" transform="translate(73 92) rotate(-138)"/>
+    </g>
+    <g id="upper">
+      <use href="#curves"/>
+      <use href="#curves" transform="translate(600 0) scale(-1 1)"/>
+      <use href="#arrow" x="300" y="33"/>
+      <use href="#arrow" x="300" y="69"/>
+      <use href="#arrow" x="300" y="104"/>
+      <use href="#outer"/>
+      <use href="#arrow" transform="translate(392 49) rotate(56)"/>
+      <use href="#arrow" transform="translate(426 74) rotate(80)"/>
+      <use href="#arrow" transform="translate(445 78) rotate(93)"/>
+      <use href="#arrow" transform="translate(465 85) rotate(109)"/>
+      <use href="#arrow" transform="translate(489 84) rotate(121)"/>
+      <use href="#arrow" transform="translate(527 92) rotate(138)"/>
+    </g>
+  </defs>
+  <rect width="600" height="336" fill="#edfbf7"/>
+  <rect width="600" height="336" fill="url(#grid)"/>
+  <use href="#upper"/>
+  <use href="#upper" transform="translate(0 336) scale(1 -1)"/>
+  <path d="M0 168H600" stroke="#179685" stroke-width="3"/>
+  <use href="#arrow" transform="translate(62 168) rotate(180)"/>
+  <use href="#arrow" transform="translate(538 168) rotate(180)"/>
+  <use href="#arrow" x="300" y="168"/>
+  <g stroke="#fff" stroke-width="5">
+    <circle cx="168" cy="168" r="33" fill="#dc4f41"/>
+    <circle cx="432" cy="168" r="33" fill="#2769d4"/>
+    <path d="M155 168h26M168 155v26M419 168h26" stroke-linecap="round" stroke-width="6"/>
+  </g>
+</svg>

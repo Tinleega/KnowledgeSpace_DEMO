@@ -1,0 +1,129 @@
+.ks-editor-form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.ks-editor-form .dialog-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.editor-field { display: grid; gap: 5px; min-width: 0 }
+.editor-field > span, .ks-editor legend { font-size: 13px; font-weight: 600 }
+.editor-field b { color: #c52943 }
+.editor-field textarea { resize: vertical; min-height: 74px; max-height: 50vh; line-height: 1.55 }
+.editor-field [aria-invalid] { border-color: #ce3344 }
+.editor-field input, .editor-field select, .editor-field textarea { min-width: 0 }
+.editor-pair { display: flex; gap: 14px }
+.editor-pair > * { flex: 1; min-width: 0 }
+.ks-editor fieldset { margin: 0; padding: 0; min-width: 0; border: 0 }
+.ks-editor legend { margin-bottom: 8px; padding: 0 }
+.editor-choices { display: flex; gap: 10px; padding: 2px }
+.editor-choices label { position: relative; min-width: 0; cursor: pointer; flex: 1 }
+.editor-choices label > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 8px;
+  overflow: hidden;
+  color: #445370;
+}
+.editor-choices input:checked + span { box-shadow: 0 0 0 2px white, 0 0 0 4px var(--blue) }
+.editor-choices input:focus-visible + span, .editor-picker:focus-within {
+  outline: 3px solid #75a6ff;
+  outline-offset: 4px;
+}
+.ks-editor .editor-choices input, .ks-editor .editor-picker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  min-height: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.editor-layouts label > span {
+  font-size: 13px;
+  font-weight: 540;
+  height: 36px;
+  border: 1px solid var(--line);
+}
+.editor-layouts input:checked + span {
+  box-shadow: none;
+  color: var(--blue);
+  background: var(--pale);
+  border-color: #97bafa;
+}
+.editor-covers span { height: 50px }
+.editor-covers svg { width: 100%; height: 100% }
+.editor-cover { border-radius: 10px }
+.editor-colors { gap: 14px }
+.editor-colors label { flex: none }
+.editor-colors label > span { border-radius: 50% }
+.editor-colors i {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #35476d12;
+}
+.editor-colors svg { stroke-width: 2.6 }
+.editor-colors.bold-colors svg { color: white }
+.editor-colors input:not(:checked) + span svg { visibility: hidden }
+.editor-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  padding: 12px 6px;
+  gap: 4px 7px;
+  border-radius: 9px;
+  border: 1px dashed #b8c6da;
+  background: var(--bg);
+  color: var(--blue);
+  font-weight: 550;
+  font-size: 13px;
+  cursor: pointer;
+}
+.editor-picker:hover { background: var(--pale); border-color: var(--blue) }
+.editor-picker small { width: 100%; font-weight: 400; font-size: 11.5px; text-align: center }
+.editor-files:empty, .editor-error:empty { display: none }
+.editor-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  padding: 4px 8px 4px 12px;
+  min-height: 40px;
+  background: var(--soft);
+  border-radius: 8px;
+}
+.editor-file + .editor-file { margin-top: 6px }
+.editor-file > img, .editor-file > .illustration {
+  width: 80px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.editor-error {
+  background: #fff2f2;
+  color: #b02337;
+  margin: 0 22px 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+@media (max-width: 510px) {
+  .editor-pair { flex-direction: column; gap: 12px }
+  .editor-covers span { height: 40px }
+  .editor-layouts label > span { flex-direction: column; height: 57px; gap: 4px }
+}

@@ -1,0 +1,46 @@
+.sticker-art {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px #25334a29) drop-shadow(0 3px 3px #25334a18);
+}
+dialog.sticker-picker { width: min(590px, 94vw) }
+.sticker-picker .sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+  padding: 18px;
+}
+.sticker-grid button {
+  min-width: 0;
+  flex-direction: column;
+  padding: 9px 4px 7px;
+  border: 1px solid transparent;
+  background: var(--bg);
+  color: #4a5870;
+  border-radius: 13px;
+  font-size: 12px;
+  font-weight: 520;
+  line-height: 1.5;
+  gap: 5px;
+}
+.sticker-grid .sticker-art {
+  width: min(72px, 90%);
+  height: auto;
+  aspect-ratio: 1;
+  transition: transform .17s ease-out;
+}
+.sticker-grid button:is(:hover,:focus-visible) {
+  color: var(--blue);
+  background: var(--pale);
+  border-color: #c7d9ff;
+}
+.sticker-grid button:is(:hover,:focus-visible) svg { transform: translateY(-2px) rotate(-5deg) scale(1.06) }
+.sticker-grid button:active svg { transform: scale(.96) }
+@media (max-width: 510px) {
+  .sticker-picker .sticker-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 12px }
+  .sticker-grid button { font-size: 11px }
+}
+@media (max-width: 350px) {
+  .sticker-picker .sticker-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+}

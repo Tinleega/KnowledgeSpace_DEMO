@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="336" viewBox="0 0 600 336">
+  <title>เวกเตอร์จาก A(2, 1) ไป B(8, 4) มีองค์ประกอบ (6, 3)</title>
+  <defs>
+    <pattern id="grid" width="48" height="48" x="92" y="285" patternUnits="userSpaceOnUse">
+      <path d="M0 48V0h48" fill="none" stroke="#ebcdde" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="336" fill="#fff5fa"/>
+  <rect width="600" height="336" fill="url(#grid)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#59516e" stroke-width="4">
+    <path d="M56 285H566l-12-9m12 9-12 9M92 310V21l-9 12m9-12 9 12"/>
+    <path d="M188 237H476V93" stroke="#8860b7" stroke-dasharray="8 9"/>
+    <path d="M188 237 459 101.5" stroke="#c3286f" stroke-width="8"/>
+    <path d="M450 91 476 93 462 115Z" stroke="#c3286f" fill="#c3286f"/>
+  </g>
+  <circle cx="188" cy="237" r="8" fill="#ad205f"/>
+  <g font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#7738a1" text-anchor="middle">
+    <text x="332" y="268">+6</text>
+    <text x="505" y="175">+3</text>
+    <text x="170" y="208" fill="#992155">A(2, 1)</text>
+    <text x="459" y="68" fill="#992155">B(8, 4)</text>
+  </g>
+  <g fill="#453d5b" font-family="Georgia, serif" font-weight="bold" font-style="italic" font-size="29">
+    <text x="540" y="269">x</text>
+    <text x="58" y="50">y</text>
+  </g>
+</svg>

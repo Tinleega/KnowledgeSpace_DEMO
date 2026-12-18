@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="336" viewBox="0 0 600 336">
+  <title>Call Stack เมื่อ main() เรียก factorial(2) จนถึง factorial(0)</title>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#cfc8ec"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="336" fill="#f6f3ff"/>
+  <rect width="600" height="336" fill="url(#dots)"/>
+  <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M89 265V71m-14 14 14-14 14 14" stroke="#704bc6"/>
+    <path d="M511 71v194m-14-14 14 14 14-14" stroke="#008674"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial, sans-serif" font-size="27" font-weight="bold">
+    <rect x="42" y="147" width="94" height="42" rx="11" fill="#f6f3ff"/>
+    <text x="89" y="176" fill="#6542bf">call</text>
+    <rect x="460" y="147" width="102" height="42" rx="11" fill="#f6f3ff"/>
+    <text x="511" y="176" fill="#007568">return</text>
+  </g>
+  <g stroke="#8b71da" stroke-width="2.5">
+    <rect x="154" y="38" width="292" height="56" rx="12" fill="#704bc6" stroke="#704bc6"/>
+    <rect x="154" y="106" width="292" height="56" rx="12" fill="#ded5ff"/>
+    <rect x="154" y="174" width="292" height="56" rx="12" fill="#ece6ff"/>
+    <rect x="154" y="242" width="292" height="56" rx="12" fill="#fff"/>
+  </g>
+  <g font-family="Consolas, monospace" font-size="29" font-weight="bold" fill="#432592" text-anchor="middle">
+    <text x="300" y="75" fill="#fff">factorial(0)</text>
+    <text x="300" y="143">factorial(1)</text>
+    <text x="300" y="211">factorial(2)</text>
+    <text x="300" y="279">main()</text>
+  </g>
+</svg>

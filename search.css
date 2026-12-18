@@ -1,0 +1,93 @@
+dialog.search-dialog {
+  width: min(740px, calc(100vw - 28px));
+  height: min(670px, calc(100dvh - 36px));
+}
+.search-dialog[open] { display: flex; flex-direction: column }
+.search-dialog .dialog-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.search-dialog .search-tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  align-items: center;
+}
+.search-dialog .search-field {
+  grid-column: span 3;
+  position: relative;
+  display: block;
+  margin: 0;
+}
+.search-dialog .search-field svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-dialog .search-field input[type="search"] {
+  padding-left: 45px;
+  height: 46px;
+  font-size: 16px;
+  font-weight: 420;
+}
+.search-dialog .search-field:focus-within svg { color: var(--blue) }
+.search-dialog .search-tools select {
+  min-width: 0;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  color: #465368;
+  height: 37px;
+}
+.search-dialog .search-tools select[name="ws"] { height: 46px }
+.search-dialog .search-tools select:has(option:checked:not([value=""])) {
+  color: #1f50bc;
+  background-color: #f4f8ff;
+  border-color: #bdd4ff;
+}
+.search-dialog .search-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 0 5px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+.search-dialog .search-results {
+  overflow: auto;
+  min-height: 145px;
+  margin: 0 -10px;
+  padding: 4px;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.search-dialog .search-row {
+  width: 100%;
+  gap: 12px;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: left;
+}
+.search-dialog .search-row:hover, .search-dialog .search-row:focus-visible { background: var(--soft) }
+.search-dialog .search-row:focus-visible { outline-offset: -2px }
+.search-dialog .search-row .subject, .search-dialog .search-row .folder { width: 36px; height: 36px }
+.search-dialog .search-row .folder { background: color-mix(in srgb,currentColor 9%,transparent) }
+.search-dialog .search-row > svg { color: var(--muted) }
+.search-dialog .search-row strong { font-weight: 580 }
+.search-dialog .search-row small { margin-top: 2px }
+.search-dialog .search-row mark { background: #dfeaff; color: #174db7; border-radius: 3px }
+@media (max-width: 620px) {
+  .search-dialog .search-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+  .search-dialog .search-field, .search-dialog .search-tools select[name="ws"] { grid-column: span 2 }
+  .search-dialog .search-tools select[name="ws"] { height: 37px }
+  .search-dialog .search-row { padding: 10px 6px; gap: 9px }
+  .search-dialog .search-row time { display: none }
+}
+@media (max-height: 520px) {
+  .search-dialog .search-results { overflow: visible; flex: none }
+}

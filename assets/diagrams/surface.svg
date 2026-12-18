@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="336" viewBox="0 0 600 336">
+  <title>พื้นผิว z = x² เมื่อ y คงที่ ภาพตัดเป็นพาราโบลา</title>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#b0cdec"/>
+    </pattern>
+    <linearGradient id="fill" x2="0" y2="1">
+      <stop stop-color="#dff4ff"/>
+      <stop offset="1" stop-color="#99c9ff"/>
+    </linearGradient>
+    <!-- Projection of z = x² on the domain [-1, 1] × [-1, 1].
+         (X, Y) = (300 + 170x + 65y, 202 + 28x - 78y - 82z). -->
+    <path id="slice" d="M130 92Q300 284 470 148"/>
+  </defs>
+  <rect width="600" height="336" fill="#eff7ff"/>
+  <rect width="600" height="336" fill="url(#dots)"/>
+  <path d="M195 14Q365 206 535 70L405 226Q235 362 65 170Z" fill="url(#fill)" stroke="#246bb3" stroke-width="3"/>
+  <g fill="none" stroke="#458bd1" stroke-width="1.9">
+    <use href="#slice" x="52" y="-62.4"/>
+    <use href="#slice" x="39" y="-46.8"/>
+    <use href="#slice" x="26" y="-31.2"/>
+    <use href="#slice" x="13" y="-15.6"/>
+    <use href="#slice" x="-13" y="15.6"/>
+    <use href="#slice" x="-26" y="31.2"/>
+    <use href="#slice" x="-39" y="46.8"/>
+    <use href="#slice" x="-52" y="62.4"/>
+    <path d="M86.25 192.7l130 -156M107.5 212.9l130 -156M128.75 230.5l130 -156
+             M150 245.5l130 -156M171.25 258l130 -156M192.5 267.9l130 -156
+             M213.75 275.2l130 -156M235 280l130 -156M256.25 282.2l130 -156
+             M277.5 281.9l130 -156M298.75 279l130 -156M320 273.5l130 -156
+             M341.25 265.5l130 -156M362.5 254.9l130 -156M383.75 241.7l130 -156"/>
+  </g>
+  <g fill="none" stroke="#143ca6" stroke-linecap="round" stroke-width="6">
+    <use href="#slice"/>
+    <path d="M415 279h40"/>
+  </g>
+  <g font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="32">
+    <text x="363" y="64" fill="#184882">z = x²</text>
+    <text x="469" y="289" fill="#143ca6">y = 0</text>
+  </g>
+</svg>

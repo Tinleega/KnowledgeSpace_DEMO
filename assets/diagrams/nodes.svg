@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="336" viewBox="0 0 600 336">
+  <title>วงจรไฟฟ้ากระแสตรง 12 V และโหนด A, B เทียบกับกราวด์</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0h24" fill="none" stroke="#f4e2c8" stroke-width="1.5"/>
+    </pattern>
+    <path id="resistor" d="M-48 0h6l7-13 14 26 14-26 14 26 14-26 14 26 7-13h6"/>
+  </defs>
+  <rect width="600" height="336" fill="#fff9f0"/>
+  <rect width="600" height="336" fill="url(#grid)"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" stroke="#314565">
+    <path d="M110 128V72h64" stroke="#c45c12"/>
+    <path d="M270 72H500V120M344 72v48" stroke="#048376"/>
+    <path d="M110 208v56h390v-48M344 216v64m-19 0h38m-31 10h24m-17 10h10"/>
+    <use href="#resistor" transform="translate(222 72)"/>
+    <use href="#resistor" transform="translate(344 168) rotate(90)"/>
+    <use href="#resistor" transform="translate(500 168) rotate(90)"/>
+    <circle cx="110" cy="168" r="40" fill="white"/>
+    <path d="M100 151h20M110 141v20M100 185h20" stroke-width="4"/>
+  </g>
+  <circle cx="110" cy="72" r="8" fill="#c45c12"/>
+  <circle cx="344" cy="72" r="8" fill="#048376"/>
+  <circle cx="344" cy="264" r="8" fill="#314565"/>
+  <g text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#263e60">
+    <text x="110" y="50" fill="#ab4c08">A</text>
+    <text x="344" y="50" fill="#007267">B</text>
+    <text x="222" y="43">2 kΩ</text>
+    <text x="278" y="178">3 kΩ</text>
+    <text x="434" y="178">6 kΩ</text>
+    <text x="195" y="178">12 V</text>
+  </g>
+</svg>

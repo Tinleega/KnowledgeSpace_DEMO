@@ -1,0 +1,86 @@
+.world > .drawing-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 5;
+}
+.drawing-layer circle { fill: #ffffffb8; stroke: #33476a }
+#viewport.is-drawing .world, #viewport.is-drawing .world * { pointer-events: none !important }
+#viewport.is-drawing:not(.is-pan, .is-panning) { cursor: crosshair }
+#viewport.is-drawing.is-erasing:not(.is-pan, .is-panning) {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='23' height='23'%3E%3Ccircle cx='11.5' cy='11.5' r='10' stroke='%2333476a' stroke-width='1.5' fill='white' fill-opacity='.7'/%3E%3C/svg%3E") 11 11, crosshair;
+}
+#viewport.is-erasing:has(.drawing-layer circle):not(.is-pan, .is-panning) { cursor: none }
+#viewport.is-drawing ~ .board-empty,
+#viewport:has(.drawing-layer path) ~ .board-empty,
+#viewport.is-drawing ~ .selection-bar { display: none }
+
+.drawing-tools {
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 8px;
+  gap: 7px;
+}
+.drawing-tools > div { display: flex; align-items: center; gap: 2px }
+.drawing-tools button { flex: none }
+.drawing-tools .square[aria-pressed=true],
+.drawing-tools .ink-width[aria-pressed=true] { color: var(--blue); background: var(--pale) }
+.drawing-tools .ink-color, .drawing-tools .ink-width {
+  width: 30px;
+  height: 34px;
+  border-radius: 8px;
+  color: #43516a;
+}
+.drawing-tools .ink-color i {
+  width: 19px;
+  height: 19px;
+  background: var(--ink-color);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #19233712;
+}
+.drawing-tools .ink-color[aria-pressed=true] i {
+  box-shadow: 0 0 0 2px white, 0 0 0 4px var(--ink-color);
+}
+.drawing-tools .ink-width i {
+  width: var(--ink-width);
+  height: var(--ink-width);
+  background: currentColor;
+  border-radius: 50%;
+}
+.drawing-tools .ink-color:not(:disabled):hover,
+.drawing-tools .ink-width[aria-pressed=false]:hover { background: var(--soft) }
+.ink-done {
+  height: 34px;
+  padding: 0 11px;
+  margin-left: 5px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 580;
+  color: white;
+  background: var(--blue);
+  white-space: nowrap;
+  gap: 4px;
+}
+.ink-done:hover { background: #174fd6 }
+@container (max-width: 640px) {
+  .drawing-tools {
+    top: 10px;
+    display: grid;
+    grid-template-columns: max-content max-content;
+    column-gap: 14px;
+    row-gap: 4px;
+  }
+  .drawing-tools .vline { display: none }
+  .drawing-tools .ink-history { justify-content: flex-end }
+  .drawing-tools .ink-widths { justify-content: center }
+}
+@container (max-width: 360px) {
+  .drawing-tools { column-gap: 5px; padding: 5px }
+  .drawing-tools .ink-color { width: 26px }
+  .drawing-tools .square { width: 30px }
+}
